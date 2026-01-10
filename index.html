@@ -3,20 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo List - Agnes </title>
+    <title>Todo List - Agnes</title>
 
-    <!-- CSS External -->
-    <link rel="stylesheet" href="css\styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-<!-- Head Content -->
-<head></head>
-<!-- Main Content -->
-<main></main>
-<!-- Footer Content -->
-<footer></footer>
+    <body class="bg-gradient-to-br from-blue-400 to-purple-500 min-h-screen p-5"></body>
+    <body class="bg-gray-50 p-5"> <header class="text-center mb-5">
+        <h1 class="font-bold text-3xl">Todo List Website - Agnes</h1>
+    </header>
 
-    <!-- JS External --> 
+    <main class="max-w-md mx-auto bg-blue rounded-xl shadow-2xl p-6"></main>
+    <main class="max-w-md mx-auto bg-blue p-6 rounded-lg shadow-lg">
+        <section class="mb-4">
+            <form class="flex flex-col gap-2">
+                <input class="border rounded p-2" type="text" id="todo-input" placeholder="Enter a new todo item">
+                <input class="border rounded p-2" type="date" id="todo-date">
+                <button onclick="addTodo()" class="bg-blue-500 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded transition" type="button">
+                    Add Todo
+                </button>
+            </form>
+        </section>
+
+        <section class="flex pt-2 justify-between gap-2">
+            <button onclick="removeAllTodo()" class="border rounded p-2 bg-red-500 text-white hover:bg-red-500 transition">
+                Clear All Todos
+            </button>
+
+            <select id="filter-Btn" onchange="filterTodo(this.value)" class="border rounded p-2 bg-blue-500 text-white cursor-pointer">
+                <option value="all">Show All</option>
+                <option value="done">Done</option>
+                <option value="undone">Undone</option>
+                <option value="past">The Past (Missed)</option>
+                <option value="today">Today</option>
+                <option value="thisMonth">This Month</option>
+                <option value="thisYear">This Year</option>
+                <option value="future">Future (Coming)</option>
+            </select>
+        </section>
+        
+        <section class="pt-5">
+            <header class="border-b-2 pb-2">
+                <h1 class="text-2xl font-semibold">List of Todos</h1>
+            </header>
+
+            <ul class="pt-2" id="todo-list">
+                <li class="text-black-200 italic">No todos available</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p class="text-center pt-8 text-black-400">&copy; 2026 Agnes's Todo List</p>
+    </footer>
+
     <script src="js/script.js"></script>
 </body>
 </html>
